@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ujjwal Patil - Robotics & Software Engineer</title>
-    <meta name="description" content="Portfolio of Ujjwal Patil, Robotics Engineer specializing in ROS, Computer Vision, and Autonomous Systems.">
+    <meta name="description"
+        content="Portfolio of Ujjwal Patil, Robotics Engineer specializing in ROS, Computer Vision, and Autonomous Systems.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -33,6 +35,7 @@
             color: var(--text-main);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
         a {
@@ -45,7 +48,10 @@
             color: var(--primary-hover);
         }
 
-        h1, h2, h3, h4 {
+        h1,
+        h2,
+        h3,
+        h4 {
             line-height: 1.2;
             color: var(--text-main);
             font-weight: 600;
@@ -57,7 +63,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 2rem;
         }
@@ -71,6 +77,7 @@
             backdrop-filter: blur(10px);
             z-index: 1000;
             border-bottom: 1px solid var(--border);
+            transition: background-color 0.3s ease;
         }
 
         .nav-content {
@@ -85,6 +92,7 @@
             font-weight: 700;
             background: linear-gradient(to right, var(--primary), var(--accent));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -98,37 +106,106 @@
             color: var(--text-main);
             font-weight: 500;
             font-size: 0.95rem;
+            position: relative;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            padding: 150px 0 100px;
+            padding: 160px 0 100px;
             min-height: 100vh;
             display: flex;
             align-items: center;
-            background: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
-                        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 25%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dynamic background glowing orbs */
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .hero::before {
+            width: 400px;
+            height: 400px;
+            background: rgba(56, 189, 248, 0.15);
+            top: 10%;
+            left: -5%;
+        }
+
+        .hero::after {
+            width: 500px;
+            height: 500px;
+            background: rgba(129, 140, 248, 0.1);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, -50px);
+            }
         }
 
         .hero-content {
             max-width: 800px;
+            position: relative;
+            z-index: 10;
         }
 
         .hero h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             margin-bottom: 1rem;
             letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hero-text-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
         }
 
         .hero h2 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--text-muted);
             margin-bottom: 2rem;
-            font-weight: 400;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: hero-text-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s;
+        }
+
+        @keyframes hero-text-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .hero .contact-info {
@@ -136,14 +213,39 @@
             flex-wrap: wrap;
             gap: 1.5rem;
             margin-bottom: 2.5rem;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: hero-text-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.4s;
         }
 
-        .contact-info div, .contact-info a {
+        .contact-info div,
+        .contact-info a {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
             color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover {
+            border-color: var(--primary);
+            color: var(--text-main);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: hero-text-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.6s;
         }
 
         .btn-primary {
@@ -152,48 +254,53 @@
             gap: 0.5rem;
             background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-            padding: 0.8rem 2rem;
+            padding: 1rem 2.5rem;
             border-radius: 50px;
             font-weight: 600;
             transition: var(--transition);
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: hero-text-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.8s;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
             color: white;
         }
 
         /* Common Section Styles */
         section {
-            padding: 80px 0;
+            padding: 100px 0;
         }
 
         .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
             position: relative;
             display: inline-block;
+            font-weight: 700;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
             left: 0;
-            bottom: -10px;
-            width: 60px;
-            height: 4px;
+            bottom: -15px;
+            width: 80px;
+            height: 5px;
             background: linear-gradient(to right, var(--primary), var(--accent));
-            border-radius: 2px;
+            border-radius: 3px;
         }
 
         /* Timeline / Experience & Education */
         .timeline {
             position: relative;
-            max-width: 800px;
+            max-width: 900px;
             margin-left: 20px;
         }
 
@@ -204,106 +311,147 @@
             top: 0;
             width: 2px;
             height: 100%;
-            background-color: var(--surface-color);
-            background: linear-gradient(to bottom, var(--primary), rgba(56,189,248,0.2) 80%, transparent);
+            background: linear-gradient(to bottom, var(--primary), rgba(56, 189, 248, 0.1) 90%, transparent);
         }
 
         .timeline-item {
             position: relative;
-            padding-left: 40px;
-            margin-bottom: 3rem;
+            padding-left: 50px;
+            margin-bottom: 4rem;
         }
 
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -6px;
+            left: -8px;
             top: 5px;
-            width: 14px;
-            height: 14px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             background-color: var(--bg-main);
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            transform: scale(1.2);
+            background-color: var(--primary);
         }
 
         .timeline-date {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--primary);
             font-weight: 600;
             margin-bottom: 0.5rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
         .timeline-title {
-            font-size: 1.4rem;
-            margin-bottom: 0.2rem;
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
         }
 
         .timeline-org {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
+        }
+
+        .timeline-content {
+            background: var(--bg-surface);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
         }
 
         .timeline-content ul {
             padding-left: 1.2rem;
             color: var(--text-muted);
+            font-size: 1.05rem;
         }
 
         .timeline-content li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
         }
 
         /* Skills */
         .skills-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.2rem;
         }
 
         .skill-tag {
-            background-color: var(--bg-card);
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
             border: 1px solid var(--border);
-            padding: 0.6rem 1.2rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 50px;
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 500;
             transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .skill-tag:hover {
             border-color: var(--primary);
-            background-color: rgba(56, 189, 248, 0.1);
-            transform: translateY(-2px);
+            background: rgba(56, 189, 248, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.15);
+            color: white;
         }
 
         /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background-color: var(--bg-surface);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: var(--transition);
+        .project-showcase {
             display: flex;
             flex-direction: column;
-            height: 100%;
+            gap: 5rem;
         }
 
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        /* Featured Layout for Media-Heavy Projects */
+        .project-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background-color: var(--bg-surface);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .project-feature:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .project-feature.reverse {
+            direction: rtl;
+        }
+
+        .project-feature.reverse>* {
+            direction: ltr;
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .project-header {
@@ -314,82 +462,216 @@
         }
 
         .project-icon {
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
         }
 
         .project-links a {
-            color: var(--text-muted);
-            font-size: 1.2rem;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            transition: var(--transition);
         }
 
         .project-links a:hover {
-            color: var(--primary);
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: rotate(5deg) scale(1.1);
         }
 
         .project-title {
-            font-size: 1.3rem;
+            font-size: 1.8rem;
             margin-bottom: 1rem;
         }
 
         .project-desc {
-            flex-grow: 1;
-            font-size: 0.95rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
         }
 
         .project-desc ul {
             padding-left: 1.2rem;
-            margin-top: 0.5rem;
-            margin-bottom: 1rem;
+            margin-top: 1rem;
         }
-        
+
         .project-desc li {
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.6rem;
         }
 
         .project-tech {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--accent);
-            margin-top: 1.5rem;
+            margin-top: auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
         .project-tech span {
-            background-color: rgba(129, 140, 248, 0.1);
-            padding: 0.3rem 0.8rem;
-            border-radius: 4px;
+            background-color: rgba(129, 140, 248, 0.08);
+            border: 1px solid rgba(129, 140, 248, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Media Grids within Projects */
+        .project-media-grid {
+            display: grid;
+            gap: 1.5rem;
+            height: 100%;
+        }
+
+        .media-split {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .media-stacked {
+            grid-template-rows: auto auto;
+        }
+
+        .project-media-single {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            background: #000;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .project-media-single::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        .project-media-single img,
+        .project-media-single video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .project-media-single:hover img,
+        .project-media-single:hover video {
+            transform: scale(1.03);
+        }
+
+        /* Standard Grid for smaller projects */
+        .standard-projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 5rem;
+        }
+
+        .project-card {
+            background-color: var(--bg-surface);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scroll Animation Classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            visibility: hidden;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 2rem 0;
+            padding: 3rem 0;
             border-top: 1px solid var(--border);
-            margin-top: 4rem;
+            margin-top: 6rem;
+            background: var(--bg-surface);
         }
 
         /* Responsive */
+        @media (max-width: 992px) {
+            .project-feature {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                padding: 2rem;
+            }
+
+            .project-feature.reverse {
+                direction: ltr;
+                /* Reset to normal on mobile */
+            }
+        }
+
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.8rem;
+                font-size: 3.2rem;
             }
+
             .hero h2 {
-                font-size: 1.5rem;
+                font-size: 1.6rem;
             }
+
             .nav-links {
-                display: none; /* simple mobile nav */
+                display: none;
+                /* simple mobile nav */
             }
-            .projects-grid {
+
+            .standard-projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media-split {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <nav>
+    <nav id="navbar">
         <div class="container nav-content">
             <div class="nav-logo">UP.</div>
             <ul class="nav-links">
@@ -407,14 +689,15 @@
             <div class="container hero-content">
                 <h1>Ujjwal Patil</h1>
                 <h2>Robotics & Software Engineer</h2>
-                
+
                 <div class="contact-info">
                     <div><i class="fas fa-map-marker-alt"></i> Bonn, Germany</div>
-                    <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/ujjwal-patil20</a>
+                    <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank"><i class="fab fa-linkedin"></i>
+                        linkedin.com/in/ujjwal-patil20</a>
                 </div>
 
-                <p style="font-size: 1.1rem; max-width: 700px; margin-bottom: 2.5rem;">
-                    I am a technically minded engineer driven by a passion for Robotics and Automation. I possess strong programming skills, coupled with solid knowledge of Electronics and Mechanics. I thrive on practical study, seeking to understand concepts from the ground up, and am continuously looking to develop new skills and explore the vast world of Technology. My enthusiasm for coding is matched by my interest in working with robots, a combination I bring to the field of research and development.
+                <p>
+                    I am a Robotics and Software Engineer passionate about building autonomous systems. By combining strong programming skills with deep electromechanical knowledge, I specialize in developing scalable, intelligent solutions that bridge the gap between software and robotics hardware.
                 </p>
 
                 <a href="#projects" class="btn-primary">
@@ -423,21 +706,24 @@
             </div>
         </section>
 
-        <section id="experience">
-            <div class="container">
+        <section id="experience" style="background-color: var(--bg-surface);">
+            <div class="container fade-in-section">
                 <h2 class="section-title">Work Experience</h2>
                 <div class="timeline">
-                    
+
                     <div class="timeline-item">
                         <div class="timeline-date">Nov 2022 - Jan 2024 &bull; Noida, India</div>
                         <h3 class="timeline-title">Robotics Engineer</h3>
                         <div class="timeline-org"><i class="fas fa-building"></i> Ottonomy IO</div>
                         <div class="timeline-content">
                             <ul>
-                                <li>Responsible for the integration and testing of hardware and software systems in autonomous delivery robots.</li>
-                                <li>Led the research and development of a cost-efficient IMU, successfully lowering the overall cost by 10%.</li>
+                                <li>Responsible for the integration and testing of hardware and software systems in
+                                    autonomous delivery robots.</li>
+                                <li>Led the research and development of a cost-efficient IMU, successfully lowering the
+                                    overall cost by 10%.</li>
                                 <li>Worked on 3D and 2D mapping for extensive urban regions.</li>
-                                <li>Experienced in fast-paced work in a startup environment, working in a team, and leading development.</li>
+                                <li>Experienced in fast-paced work in a startup environment, working in a team, and
+                                    leading development.</li>
                             </ul>
                         </div>
                     </div>
@@ -448,7 +734,8 @@
                         <div class="timeline-org"><i class="fas fa-building"></i> CAPABL BY ETG</div>
                         <div class="timeline-content">
                             <ul>
-                                <li>Created a course plan that helps students develop their skills in Mechatronics and Robotics by researching various modules.</li>
+                                <li>Created a course plan that helps students develop their skills in Mechatronics and
+                                    Robotics by researching various modules.</li>
                                 <li>Guided students through their coursework and helped them reach their goals.</li>
                             </ul>
                         </div>
@@ -458,15 +745,16 @@
             </div>
         </section>
 
-        <section id="education" style="background-color: var(--bg-surface);">
-            <div class="container">
+        <section id="education">
+            <div class="container fade-in-section">
                 <h2 class="section-title">Education</h2>
                 <div class="timeline">
-                    
+
                     <div class="timeline-item">
                         <div class="timeline-date">Apr 2024 - Current &bull; Bonn, Germany</div>
                         <h3 class="timeline-title">MSc Autonomous Systems</h3>
-                        <div class="timeline-org"><i class="fas fa-university"></i> Hochschule Bonn-Rhein-Sieg University of Applied Sciences</div>
+                        <div class="timeline-org"><i class="fas fa-university"></i> Hochschule Bonn-Rhein-Sieg
+                            University of Applied Sciences</div>
                     </div>
 
                     <div class="timeline-item">
@@ -479,68 +767,114 @@
             </div>
         </section>
 
-        <section id="projects">
+        <section id="projects" style="background-color: var(--bg-surface);">
             <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="projects-grid">
+                <h2 class="section-title fade-in-section">Featured Projects</h2>
 
-                    <!-- Project 1 -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-robot"></i></div>
-                            <div class="project-links">
-                                <a href="https://github.com/ujjwalpatil20/CtrlBot_perception" target="_blank" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                <div class="project-showcase">
+
+                    <!-- Project 1: Media Heavy -->
+                    <div class="project-feature fade-in-section">
+                        <div class="project-details">
+                            <div class="project-header">
+                                <div class="project-icon"><i class="fas fa-robot"></i></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/ujjwalpatil20/CtrlBot_perception" target="_blank"
+                                        title="GitHub Repo"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="project-title">CtrlBot Perception Subsystem</h3>
+                            <div class="project-desc">
+                                <p>Perception subsystem for a 7-DoF robotic arm capable of autonomously performing
+                                    precision tasks.</p>
+                                <ul>
+                                    <li>Implemented <strong>YOLOv8</strong> for semantic object detection and
+                                        <strong>OpenCV</strong> algorithms for geometric analysis.</li>
+                                    <li>Engineered a 3D pose estimation pipeline using Intel RealSense RGB-D data and TF
+                                        transformations.</li>
+                                    <li>Integrated vision outputs with MoveIt motion planning and SMACH state machines.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="project-tech">
+                                <span>ROS
+                                    Noetic</span><span>OpenCV</span><span>YOLOv8</span><span>MoveIt</span><span>C++</span><span>Python</span>
                             </div>
                         </div>
-                        <h3 class="project-title">CtrlBot Perception Subsystem</h3>
-                        <div class="project-desc">
-                            <ul>
-                                <li>Developed the perception subsystem for a 7-DoF robot to autonomously perform 5 precision tasks.</li>
-                                <li>Implemented <strong>YOLOv8</strong> for semantic object detection and <strong>OpenCV</strong> algorithms for geometric analysis.</li>
-                                <li>Engineered a 3D pose estimation pipeline using Intel RealSense RGB-D data and TF transformations.</li>
-                                <li>Integrated vision outputs with MoveIt motion planning and SMACH state machines.</li>
-                            </ul>
-                        </div>
-                        <div class="project-tech">
-                            <span>ROS Noetic</span><span>OpenCV</span><span>YOLOv8</span><span>MoveIt</span><span>C++</span><span>Python</span>
+
+                        <div class="project-media-grid media-stacked">
+                            <!-- Two videos vertically stacked or gridded -->
+                            <!-- <div class="project-media-single">
+                                <video src="media/reach_button_almost.mp4" autoplay loop muted playsinline></video>
+                            </div> -->
+                            <div class="project-media-single">
+                                <video src="media/button_press_stylus_pickup.mp4" autoplay loop muted
+                                    playsinline></video>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Project 2 -->
-                    <div class="project-card">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-                            <div class="project-links">
-                                <a href="https://github.com/HBRS-SDP/ws24-multi-robot-task-distribution" target="_blank" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                    <!-- Project 2: Media Heavy -->
+                    <div class="project-feature reverse fade-in-section">
+                        <div class="project-details">
+                            <div class="project-header">
+                                <div class="project-icon"><i class="fas fa-network-wired"></i></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/HBRS-SDP/ws24-multi-robot-task-distribution"
+                                        target="_blank" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="project-title">Multi-Robot Task & Fleet Manager</h3>
+                            <div class="project-desc">
+                                <p>A scalable warehouse automation platform designed to coordinate fleets of mobile
+                                    robots efficiently.</p>
+                                <ul>
+                                    <li>Architected platform using <strong>ROS2 Humble</strong> and Gazebo simulations.
+                                    </li>
+                                    <li>Integrated Navigation2 (Nav2) for dynamic path planning.</li>
+                                    <li>Built a Flask-based Web GUI for real-time order tracking and centralized
+                                        dispatching.</li>
+                                </ul>
+                            </div>
+                            <div class="project-tech">
+                                <span>ROS2
+                                    Humble</span><span>Gazebo</span><span>Nav2</span><span>Flask</span><span>Python</span>
                             </div>
                         </div>
-                        <h3 class="project-title">Multi-Robot Task & Fleet Manager</h3>
-                        <div class="project-desc">
-                            <ul>
-                                <li>Architected a scalable warehouse automation platform using <strong>ROS2 Humble</strong> and Gazebo.</li>
-                                <li>Developed a centralized Task & Fleet Manager to coordinate a fleet of mobile robots.</li>
-                                <li>Integrated Navigation2 (Nav2) for path planning and built a Flask-based Web GUI for real-time order tracking.</li>
-                            </ul>
-                        </div>
-                        <div class="project-tech">
-                            <span>ROS2 Humble</span><span>Gazebo</span><span>Nav2</span><span>Flask</span><span>Python</span>
+
+                        <div class="project-media-grid media-stacked">
+                            <div class="project-media-single">
+                                <video src="media/ilp_multi_robot.mp4" autoplay loop muted playsinline></video>
+                            </div>
+                            <div class="project-media-single" style="border: none; background: transparent;">
+                                <img src="media/multi_robot_control_center.png" alt="Control Center GUI UI"
+                                    style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                            </div>
                         </div>
                     </div>
 
+                </div>
+
+                <!-- Standard Projects -->
+                <div class="standard-projects-grid">
                     <!-- Project 3 -->
-                    <div class="project-card">
+                    <div class="project-card fade-in-section">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-car-side"></i></div>
                             <div class="project-links">
-                                <a href="https://github.com/BehrouzGhamkhar/Autonomous-Mobile-Robot" target="_blank" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                                <a href="https://github.com/BehrouzGhamkhar/Autonomous-Mobile-Robot" target="_blank"
+                                    title="GitHub Repo"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
                         <h3 class="project-title">Autonomous Mobile Robot Nav System</h3>
                         <div class="project-desc">
                             <ul>
-                                <li>Developed a full-stack navigation system in ROS2 and Python, integrating an A* global planner with Artificial Potential Fields.</li>
-                                <li>Implemented a Particle Filter to achieve high-accuracy robot localization and state estimation.</li>
-                                <li>Engineered a frontier-based exploration strategy enabling the platform to map without human intervention.</li>
+                                <li>Developed a full-stack navigation system integrating an A* global planner with
+                                    Artificial Potential Fields.</li>
+                                <li>Implemented a Particle Filter to achieve high-accuracy robot localization and state
+                                    estimation.</li>
+                                <li>Engineered a frontier-based exploration strategy enabling mapping without human
+                                    intervention.</li>
                             </ul>
                         </div>
                         <div class="project-tech">
@@ -549,14 +883,15 @@
                     </div>
 
                     <!-- Project 4 -->
-                    <div class="project-card">
+                    <div class="project-card fade-in-section">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-ship"></i></div>
                         </div>
                         <h3 class="project-title">Underwater ROV</h3>
                         <div class="project-desc">
                             <ul>
-                                <li>Built an Underwater Remotely Operated Vehicle as part of a competitive engineering task.</li>
+                                <li>Built an Underwater Remotely Operated Vehicle as part of a competitive engineering
+                                    task.</li>
                                 <li>Developed custom firmware to control propulsion and power systems effectively.</li>
                             </ul>
                         </div>
@@ -564,30 +899,35 @@
                             <span>Firmware</span><span>Electronics</span><span>Propulsion</span>
                         </div>
                     </div>
-
                 </div>
+
             </div>
         </section>
 
-        <section id="skills" style="background-color: var(--bg-surface);">
-            <div class="container">
+        <section id="skills">
+            <div class="container fade-in-section">
                 <h2 class="section-title">Technical Skills</h2>
-                
-                <h3 style="margin-bottom: 1rem; color: var(--text-main); font-size: 1.2rem;">Robotics & Programming</h3>
-                <div class="skills-grid" style="margin-bottom: 2rem;">
-                    <div class="skill-tag">ROS1 (Noetic)</div>
-                    <div class="skill-tag">ROS2 (Humble)</div>
-                    <div class="skill-tag">C++</div>
-                    <div class="skill-tag">Python</div>
-                    <div class="skill-tag">Linux</div>
-                    <div class="skill-tag">Docker</div>
-                    <div class="skill-tag">Git / GitHub / GitLab</div>
-                    <div class="skill-tag">Raspberry PI</div>
-                    <div class="skill-tag">Arduino / AVR</div>
-                    <div class="skill-tag">CAD (SolidWorks)</div>
+
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.4rem;">Robotics & Programming
+                </h3>
+                <div class="skills-grid" style="margin-bottom: 3rem;">
+                    <div class="skill-tag"><i class="fas fa-cube" style="color:var(--primary)"></i> ROS1 (Noetic)</div>
+                    <div class="skill-tag"><i class="fas fa-cubes" style="color:var(--primary)"></i> ROS2 (Humble)</div>
+                    <div class="skill-tag"><i class="fas fa-code" style="color:var(--primary)"></i> C++</div>
+                    <div class="skill-tag"><i class="fab fa-python" style="color:var(--primary)"></i> Python</div>
+                    <div class="skill-tag"><i class="fab fa-linux" style="color:var(--primary)"></i> Linux</div>
+                    <div class="skill-tag"><i class="fab fa-docker" style="color:var(--primary)"></i> Docker</div>
+                    <div class="skill-tag"><i class="fab fa-git-alt" style="color:var(--primary)"></i> Git / GitHub
+                    </div>
+                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Raspberry PI
+                    </div>
+                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Arduino / AVR
+                    </div>
+                    <div class="skill-tag"><i class="fas fa-drafting-compass" style="color:var(--primary)"></i> CAD
+                        (SolidWorks)</div>
                 </div>
 
-                <h3 style="margin-bottom: 1rem; color: var(--text-main); font-size: 1.2rem;">Languages</h3>
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.4rem;">Languages</h3>
                 <div class="skills-grid">
                     <div class="skill-tag">English (C1)</div>
                     <div class="skill-tag">German (B1)</div>
@@ -599,11 +939,13 @@
     </main>
 
     <footer>
-        <div class="container">
+        <div class="container fade-in-section">
             <p>&copy; 2025 Ujjwal Patil. All rights reserved.</p>
-            <div style="margin-top: 1rem;">
-                <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank" style="margin: 0 10px; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/ujjwalpatil20" target="_blank" style="margin: 0 10px; font-size: 1.5rem;"><i class="fab fa-github"></i></a>
+            <div style="margin-top: 1.5rem;">
+                <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank"
+                    style="margin: 0 10px; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/ujjwalpatil20" target="_blank" style="margin: 0 10px; font-size: 1.5rem;"><i
+                        class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
@@ -618,6 +960,43 @@
                 });
             });
         });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(10, 15, 24, 0.95)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(10, 15, 24, 0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for Scroll Reveal Animations
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: Stop observing once faded in
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
     </script>
 </body>
+
 </html>
