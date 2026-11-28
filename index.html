@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ujjwal Patil - Robotics & Software Engineer</title>
+    <title>Ujjwal Patil - Robotics Engineer</title>
     <meta name="description"
-        content="Portfolio of Ujjwal Patil, Robotics Engineer specializing in ROS, Computer Vision, and Autonomous Systems.">
+        content="Portfolio of Ujjwal Patil, Robotics Engineer and M.Sc. Autonomous Systems student at H-BRS. Video action recognition at Fraunhofer IAIS, robot learning, manipulation and ROS 2.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -606,6 +606,88 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
+        .standard-projects-grid.top {
+            margin-top: 0;
+            margin-bottom: 5rem;
+        }
+
+        .project-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: flex-start;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .skill-group {
+            margin-bottom: 1.2rem;
+            color: var(--text-main);
+            font-size: 1.3rem;
+        }
+
+        .skills-grid {
+            margin-bottom: 2.5rem;
+        }
+
+        /* Publications */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+        }
+
+        .pub-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .pub-item:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .pub-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .pub-authors {
+            margin-bottom: 0.4rem;
+        }
+
+        .pub-authors strong {
+            color: var(--text-main);
+        }
+
+        .pub-venue {
+            color: var(--accent);
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
         /* Scroll Animation Classes */
         .fade-in-section {
             opacity: 0;
@@ -677,8 +759,9 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
             </ul>
         </div>
@@ -688,16 +771,24 @@
         <section class="hero" id="about">
             <div class="container hero-content">
                 <h1>Ujjwal Patil</h1>
-                <h2>Robotics & Software Engineer</h2>
+                <h2>Robotics Engineer &bull; M.Sc. Autonomous Systems</h2>
 
                 <div class="contact-info">
                     <div><i class="fas fa-map-marker-alt"></i> Bonn, Germany</div>
+                    <a href="mailto:ujjwalpatil20@gmail.com"><i class="fas fa-envelope"></i>
+                        ujjwalpatil20@gmail.com</a>
                     <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank"><i class="fab fa-linkedin"></i>
-                        linkedin.com/in/ujjwal-patil20</a>
+                        ujjwal-patil20</a>
+                    <a href="https://github.com/ujjwalpatil20" target="_blank"><i class="fab fa-github"></i>
+                        ujjwalpatil20</a>
                 </div>
 
                 <p>
-                    I am a Robotics and Software Engineer passionate about building autonomous systems. By combining strong programming skills with deep electromechanical knowledge, I specialize in developing scalable, intelligent solutions that bridge the gap between software and robotics hardware.
+                    Robotics engineer and M.Sc. Autonomous Systems student, currently researching video action
+                    recognition at Fraunhofer IAIS. Industry experience on autonomous delivery robots and competition
+                    results in robot learning and manipulation (3rd place, NVIDIA Video-to-Data Challenge 2026; top 5,
+                    Robothon 2025). Strong programming skills in C++ and Python with ROS and ROS 2, backed by a solid
+                    foundation in electronics and mechanics.
                 </p>
 
                 <a href="#projects" class="btn-primary">
@@ -712,18 +803,47 @@
                 <div class="timeline">
 
                     <div class="timeline-item">
-                        <div class="timeline-date">Nov 2022 - Jan 2024 &bull; Noida, India</div>
-                        <h3 class="timeline-title">Robotics Engineer</h3>
-                        <div class="timeline-org"><i class="fas fa-building"></i> Ottonomy IO</div>
+                        <div class="timeline-date">Aug 2026 - Present &bull; Sankt Augustin, Germany</div>
+                        <h3 class="timeline-title">Working Student &bull; Human Action Recognition</h3>
+                        <div class="timeline-org"><i class="fas fa-building"></i> Fraunhofer IAIS</div>
                         <div class="timeline-content">
                             <ul>
-                                <li>Responsible for the integration and testing of hardware and software systems in
-                                    autonomous delivery robots.</li>
-                                <li>Led the research and development of a cost-efficient IMU, successfully lowering the
-                                    overall cost by 10%.</li>
-                                <li>Worked on 3D and 2D mapping for extensive urban regions.</li>
-                                <li>Experienced in fast-paced work in a startup environment, working in a team, and
-                                    leading development.</li>
+                                <li>M.Sc. R&amp;D project: designed <strong>HyenaVideo</strong>, extending HyenaPixel's
+                                    long global convolutions from images to video: a frame-wise 2D spatial mixer plus a
+                                    new bidirectional temporal Hyena mixer, inflated from ImageNet-1K weights, with the
+                                    time branch zero-initialized so the untrained model exactly reproduces the image
+                                    model.</li>
+                                <li>Reached <strong>64.2%</strong> top-1 on Something-Something V2 (2&times;3 views),
+                                    within 3.4 points of VideoMamba-S's reported 67.6% after one 8-epoch run, and 91.3%
+                                    on UCF-101 (frozen backbone). The temporal mixer adds <strong>40 points</strong>
+                                    over a frozen image backbone. Shuffling frame order costs 42.</li>
+                                <li>Built the PyTorch training and evaluation pipeline: on-the-fly WebM decoding, mixed
+                                    precision, exact checkpoint/resume with SLURM requeue, multi-view testing and DDP
+                                    with linear <strong>4.0&times;</strong> scaling on 4&times;H100 (RWTH CLAIX
+                                    cluster). Results match across 1 and 4 GPUs, and stop-and-resume reproduces the
+                                    uninterrupted run exactly.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">Nov 2022 - Jan 2024 &bull; Noida, India</div>
+                        <h3 class="timeline-title">Robotics Engineer</h3>
+                        <div class="timeline-org"><i class="fas fa-building"></i> Ottonomy.io</div>
+                        <div class="timeline-content">
+                            <ul>
+                                <li>Worked on 2D and 3D mapping of <strong>three cities</strong> (about 3 km&sup2; each)
+                                    and multiple indoor sites for the <strong>Ottobot</strong> delivery robot with an
+                                    Ouster OS2 LiDAR, on the team's heavily customized SLAM stack.</li>
+                                <li>Added an annotation tool to the mapping workflow, cutting deployment time from
+                                    <strong>one week to two days</strong> by making map annotation easier and faster.
+                                </li>
+                                <li>Led R&amp;D of a lower-cost IMU to replace the LORD MicroStrain 3DM-GX5-45, cutting
+                                    total BoM cost by <strong>10%</strong>: benchmarked the original IMU, compared it
+                                    with the new one and the OS2's internal IMU (too unstable), tested mapping,
+                                    localization and GPS for drift, measured the effect of external electromagnetic
+                                    interference and checked integration with the existing stack before finalizing it.
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -731,11 +851,11 @@
                     <div class="timeline-item">
                         <div class="timeline-date">Jun 2022 - Nov 2022 &bull; Pune, India</div>
                         <h3 class="timeline-title">Mechatronics Mentor</h3>
-                        <div class="timeline-org"><i class="fas fa-building"></i> CAPABL BY ETG</div>
+                        <div class="timeline-org"><i class="fas fa-building"></i> Capabl by ETG</div>
                         <div class="timeline-content">
                             <ul>
-                                <li>Created a course plan that helps students develop their skills in Mechatronics and
-                                    Robotics by researching various modules.</li>
+                                <li>Researched modules and created a course plan to build students' skills in
+                                    mechatronics and robotics.</li>
                                 <li>Guided students through their coursework and helped them reach their goals.</li>
                             </ul>
                         </div>
@@ -745,35 +865,68 @@
             </div>
         </section>
 
-        <section id="education">
-            <div class="container fade-in-section">
-                <h2 class="section-title">Education</h2>
-                <div class="timeline">
-
-                    <div class="timeline-item">
-                        <div class="timeline-date">Apr 2024 - Current &bull; Bonn, Germany</div>
-                        <h3 class="timeline-title">MSc Autonomous Systems</h3>
-                        <div class="timeline-org"><i class="fas fa-university"></i> Hochschule Bonn-Rhein-Sieg
-                            University of Applied Sciences</div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-date">Jun 2018 - Jun 2022 &bull; Mehsana, India</div>
-                        <h3 class="timeline-title">B.Tech Mechatronics</h3>
-                        <div class="timeline-org"><i class="fas fa-university"></i> Ganpat University</div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" style="background-color: var(--bg-surface);">
+        <section id="projects">
             <div class="container">
-                <h2 class="section-title fade-in-section">Featured Projects</h2>
+                <h2 class="section-title fade-in-section">Competitions &amp; Projects</h2>
+
+                <!-- Competitions without media -->
+                <div class="standard-projects-grid top">
+                    <div class="project-card fade-in-section">
+                        <div class="project-header">
+                            <div class="project-icon"><i class="fas fa-person-walking"></i></div>
+                        </div>
+                        <div class="project-badge"><i class="fas fa-trophy"></i> 3rd Place</div>
+                        <div class="project-meta">Oct 2026 - Nov 2026 &bull; Team Izus_systems</div>
+                        <h3 class="project-title">NVIDIA Video-to-Data Challenge 2026, Track 2: Robotic Grounding</h3>
+                        <div class="project-desc">
+                            <ul>
+                                <li>Main contributor to the team's training, evaluation and submission code:
+                                    <strong>90</strong> per-episode FlashSAC policies for a simulated <strong>Unitree G1
+                                    with Dex3 hands</strong> from clean, noisy and monocular-reconstructed human video.
+                                </li>
+                                <li>Diagnosed why NVIDIA's stock reward stalled (object-position term nearly flat inside
+                                    its 10 cm limit, no orientation term) and added a six-keypoint object reward: mean
+                                    Tier 1 AUC <strong>0.40 &rarr; 0.75</strong>.</li>
+                                <li>Co-developed reference repair from replays and logs: physics-informed cleanup of
+                                    noisy object tracks, plus fixes for scenes turned 53-178&deg; by symmetric objects
+                                    and supports misplaced by 3-21 cm.</li>
+                                <li>Trained 350M-1.05B-step policies via Slurm arrays on A100s and chose the median of
+                                    five unassisted rollouts, not the best. Final Tier 1 / 2 / 3 AUC <strong>0.890 /
+                                    0.644 / 0.375</strong> vs. baseline 0.510 / 0.374 / 0.002. Recorded a talk for
+                                    NVIDIA's CoRL 2026 tutorial.</li>
+                            </ul>
+                        </div>
+                        <div class="project-tech">
+                            <span>Reinforcement Learning</span><span>FlashSAC</span><span>Slurm</span><span>A100</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in-section">
+                        <div class="project-header">
+                            <div class="project-icon"><i class="fas fa-plug"></i></div>
+                        </div>
+                        <div class="project-badge"><i class="fas fa-medal"></i> Top 40 of 400</div>
+                        <div class="project-meta">Apr 2026 - May 2026</div>
+                        <h3 class="project-title">Intrinsic AI for Industry Challenge</h3>
+                        <div class="project-desc">
+                            <ul>
+                                <li>Built a three-camera YOLO perception and demonstration pipeline for contact-rich
+                                    cable and connector insertion, using robot and task state for dataset validation.
+                                </li>
+                                <li>Filtered 402 raw recordings to <strong>157 successful demonstrations</strong> by
+                                    task success and &le;2 cm final error (70,764 frames, 33-D state), converted to
+                                    LeRobot and trained an <strong>ACT policy for 100,000 steps</strong> on GPU.</li>
+                            </ul>
+                        </div>
+                        <div class="project-tech">
+                            <span>ROS 2</span><span>YOLO</span><span>PyTorch</span><span>LeRobot</span><span>ACT</span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="project-showcase">
 
-                    <!-- Project 1: Media Heavy -->
+                    <!-- Robothon 2025 -->
                     <div class="project-feature fade-in-section">
                         <div class="project-details">
                             <div class="project-header">
@@ -783,30 +936,26 @@
                                         title="GitHub Repo"><i class="fab fa-github"></i></a>
                                 </div>
                             </div>
-                            <h3 class="project-title">CtrlBot Perception Subsystem</h3>
+                            <div class="project-badge"><i class="fas fa-trophy"></i> Top 5</div>
+                            <div class="project-meta">May 2025 - Jun 2025</div>
+                            <h3 class="project-title">Robothon 2025 Grand Challenge</h3>
                             <div class="project-desc">
-                                <p>Perception subsystem for a 7-DoF robotic arm capable of autonomously performing
-                                    precision tasks.</p>
                                 <ul>
-                                    <li>Implemented <strong>YOLOv8</strong> for semantic object detection and
-                                        <strong>OpenCV</strong> algorithms for geometric analysis.</li>
-                                    <li>Engineered a 3D pose estimation pipeline using Intel RealSense RGB-D data and TF
-                                        transformations.</li>
-                                    <li>Integrated vision outputs with MoveIt motion planning and SMACH state machines.
-                                    </li>
+                                    <li>Integrated Kinova Gen3, RealSense D435i, MoveIt and a SMACH state machine for
+                                        vision-guided button pressing and stylus drawing.</li>
+                                    <li>Developed the perception subsystem: <strong>YOLOv8</strong> detection,
+                                        <strong>OpenCV</strong> geometric analysis and RGB-D 3D pose estimation via TF
+                                        transforms.</li>
+                                    <li>Implemented maze solving, shape tracing, task-board pose services and a force
+                                        monitor that stops the arm on excess contact force.</li>
                                 </ul>
                             </div>
                             <div class="project-tech">
-                                <span>ROS
-                                    Noetic</span><span>OpenCV</span><span>YOLOv8</span><span>MoveIt</span><span>C++</span><span>Python</span>
+                                <span>ROS Noetic</span><span>MoveIt</span><span>SMACH</span><span>Kortex API</span><span>OpenCV</span><span>YOLOv8</span><span>PCL</span><span>Kinova Gen3</span><span>RealSense D435i</span>
                             </div>
                         </div>
 
                         <div class="project-media-grid media-stacked">
-                            <!-- Two videos vertically stacked or gridded -->
-                            <!-- <div class="project-media-single">
-                                <video src="media/reach_button_almost.mp4" autoplay loop muted playsinline></video>
-                            </div> -->
                             <div class="project-media-single">
                                 <video src="media/button_press_stylus_pickup.mp4" autoplay loop muted
                                     playsinline></video>
@@ -814,7 +963,7 @@
                         </div>
                     </div>
 
-                    <!-- Project 2: Media Heavy -->
+                    <!-- Multi-robot -->
                     <div class="project-feature reverse fade-in-section">
                         <div class="project-details">
                             <div class="project-header">
@@ -824,21 +973,20 @@
                                         target="_blank" title="GitHub Repo"><i class="fab fa-github"></i></a>
                                 </div>
                             </div>
-                            <h3 class="project-title">Multi-Robot Task & Fleet Manager</h3>
+                            <div class="project-meta">Oct 2024 - Jan 2025</div>
+                            <h3 class="project-title">Multi-Robot Task Distribution for Warehouse Automation</h3>
                             <div class="project-desc">
-                                <p>A scalable warehouse automation platform designed to coordinate fleets of mobile
-                                    robots efficiently.</p>
                                 <ul>
-                                    <li>Architected platform using <strong>ROS2 Humble</strong> and Gazebo simulations.
-                                    </li>
-                                    <li>Integrated Navigation2 (Nav2) for dynamic path planning.</li>
-                                    <li>Built a Flask-based Web GUI for real-time order tracking and centralized
-                                        dispatching.</li>
+                                    <li>Architected a scalable warehouse automation platform using <strong>ROS 2
+                                        Humble</strong> and Gazebo.</li>
+                                    <li>Developed a centralized Task &amp; Fleet Manager to coordinate a fleet of mobile
+                                        robots.</li>
+                                    <li>Integrated Nav2 for path planning and built a Flask web GUI for real-time order
+                                        tracking.</li>
                                 </ul>
                             </div>
                             <div class="project-tech">
-                                <span>ROS2
-                                    Humble</span><span>Gazebo</span><span>Nav2</span><span>Flask</span><span>Python</span>
+                                <span>ROS 2 Humble</span><span>Python</span><span>Gazebo</span><span>Nav2</span><span>Flask</span><span>Git</span><span>Linux</span>
                             </div>
                         </div>
 
@@ -857,7 +1005,6 @@
 
                 <!-- Standard Projects -->
                 <div class="standard-projects-grid">
-                    <!-- Project 3 -->
                     <div class="project-card fade-in-section">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-car-side"></i></div>
@@ -866,37 +1013,63 @@
                                     title="GitHub Repo"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
-                        <h3 class="project-title">Autonomous Mobile Robot Nav System</h3>
+                        <div class="project-meta">Jun 2024 - Sep 2024</div>
+                        <h3 class="project-title">Autonomous Mobile Robot Navigation &amp; Exploration</h3>
                         <div class="project-desc">
                             <ul>
-                                <li>Developed a full-stack navigation system integrating an A* global planner with
-                                    Artificial Potential Fields.</li>
-                                <li>Implemented a Particle Filter to achieve high-accuracy robot localization and state
-                                    estimation.</li>
-                                <li>Engineered a frontier-based exploration strategy enabling mapping without human
-                                    intervention.</li>
+                                <li>Developed a full navigation stack in ROS 2 and Python: A* global planner with
+                                    artificial potential fields for real-time obstacle avoidance.</li>
+                                <li>Implemented a particle filter for high-accuracy localization and state estimation.
+                                </li>
+                                <li>Engineered frontier-based exploration so the Robile platform maps and navigates
+                                    unknown areas autonomously.</li>
                             </ul>
                         </div>
                         <div class="project-tech">
-                            <span>ROS2</span><span>Python</span><span>LiDAR</span><span>A* Planner</span>
+                            <span>ROS 2 Humble</span><span>Python</span><span>Robile</span><span>LiDAR</span>
                         </div>
                     </div>
 
-                    <!-- Project 4 -->
+                    <div class="project-card fade-in-section">
+                        <div class="project-header">
+                            <div class="project-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <div class="project-links">
+                                <a href="https://github.com/a2s-institute/foundations_course" target="_blank"
+                                    title="GitHub Repo"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-badge" style="color: var(--primary); background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.3);"><i class="fas fa-hands-helping"></i> Volunteer</div>
+                        <div class="project-meta">WS 2024/25, SS 2026, WS 2026/27 &bull; H-BRS, Sankt Augustin</div>
+                        <h3 class="project-title">M.Sc. Autonomous Systems Foundation Course</h3>
+                        <div class="project-desc">
+                            <ul>
+                                <li>Wrote an advanced <strong>ROS 2 Humble</strong> course in LaTeX (<strong>30+
+                                    chapters, 122 pages</strong>) for incoming H-BRS M.Sc. Autonomous Systems students.
+                                </li>
+                                <li>Built a 40-slide ROS 2 introduction with turtlesim, a 41-slide C++ foundation course
+                                    with a CMake workspace, and an introduction to Linux deck.</li>
+                                <li>Run a hands-on dual-boot installation session for incoming students.</li>
+                            </ul>
+                        </div>
+                        <div class="project-tech">
+                            <span>ROS 2 Humble</span><span>C++</span><span>CMake</span><span>Linux</span><span>LaTeX</span>
+                        </div>
+                    </div>
+
                     <div class="project-card fade-in-section">
                         <div class="project-header">
                             <div class="project-icon"><i class="fas fa-ship"></i></div>
                         </div>
-                        <h3 class="project-title">Underwater ROV</h3>
+                        <div class="project-meta">Jan 2021 - Jul 2021 &bull; GUJCOST 2021</div>
+                        <h3 class="project-title">Underwater Remotely Operated Vehicle (ROV)</h3>
                         <div class="project-desc">
                             <ul>
-                                <li>Built an Underwater Remotely Operated Vehicle as part of a competitive engineering
-                                    task.</li>
-                                <li>Developed custom firmware to control propulsion and power systems effectively.</li>
+                                <li>Built an underwater remotely operated vehicle as part of a competition.</li>
+                                <li>Developed firmware to control the propulsion and power systems.</li>
                             </ul>
                         </div>
                         <div class="project-tech">
-                            <span>Firmware</span><span>Electronics</span><span>Propulsion</span>
+                            <span>Embedded firmware</span>
                         </div>
                     </div>
                 </div>
@@ -904,33 +1077,117 @@
             </div>
         </section>
 
-        <section id="skills">
+        <section id="publications" style="background-color: var(--bg-surface);">
+            <div class="container fade-in-section">
+                <h2 class="section-title">Publications</h2>
+                <div class="pub-list">
+
+                    <div class="pub-item" style="background: var(--bg-main);">
+                        <h3 class="pub-title">Learning Interpretable Scheduling Policies for Online Multi-Robot Task
+                            Allocation via Inductive Logic Programming</h3>
+                        <p class="pub-authors">Mohammad Ibrahim Memon, <strong>Ujjwal Patil</strong>, Iman Awaad,
+                            Youssef Mahmoud Youssef</p>
+                        <div class="pub-venue">
+                            <span><i class="fas fa-microphone"></i> Talk &bull; PlanRob Workshop, ICAPS 2026,
+                                Dublin</span>
+                        </div>
+                    </div>
+
+                    <div class="pub-item" style="background: var(--bg-main);">
+                        <h3 class="pub-title">Combining Trained Models in Reinforcement Learning</h3>
+                        <p class="pub-authors"><strong>Ujjwal Patil</strong>, Javad Ghofrani</p>
+                        <div class="pub-venue">
+                            <span>2026</span>
+                            <a href="https://doi.org/10.48550/arXiv.2605.02159" target="_blank"><i class="fas fa-file-alt"></i> arXiv:2605.02159</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container fade-in-section">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">Apr 2024 - Present &bull; Bonn, Germany</div>
+                        <h3 class="timeline-title">M.Sc. Autonomous Systems</h3>
+                        <div class="timeline-org"><i class="fas fa-university"></i> Hochschule Bonn-Rhein-Sieg
+                            University of Applied Sciences</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jun 2018 - Jun 2022 &bull; Mehsana, India</div>
+                        <h3 class="timeline-title">B.Tech. Mechatronics</h3>
+                        <div class="timeline-org"><i class="fas fa-university"></i> Ganpat University</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" style="background-color: var(--bg-surface);">
             <div class="container fade-in-section">
                 <h2 class="section-title">Technical Skills</h2>
 
-                <h3 style="margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.4rem;">Robotics & Programming
-                </h3>
-                <div class="skills-grid" style="margin-bottom: 3rem;">
-                    <div class="skill-tag"><i class="fas fa-cube" style="color:var(--primary)"></i> ROS1 (Noetic)</div>
-                    <div class="skill-tag"><i class="fas fa-cubes" style="color:var(--primary)"></i> ROS2 (Humble)</div>
-                    <div class="skill-tag"><i class="fas fa-code" style="color:var(--primary)"></i> C++</div>
-                    <div class="skill-tag"><i class="fab fa-python" style="color:var(--primary)"></i> Python</div>
-                    <div class="skill-tag"><i class="fab fa-linux" style="color:var(--primary)"></i> Linux</div>
-                    <div class="skill-tag"><i class="fab fa-docker" style="color:var(--primary)"></i> Docker</div>
-                    <div class="skill-tag"><i class="fab fa-git-alt" style="color:var(--primary)"></i> Git / GitHub
-                    </div>
-                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Raspberry PI
-                    </div>
-                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Arduino / AVR
-                    </div>
-                    <div class="skill-tag"><i class="fas fa-drafting-compass" style="color:var(--primary)"></i> CAD
-                        (SolidWorks)</div>
+                <h3 class="skill-group">Robotics</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag"><i class="fas fa-cube" style="color:var(--primary)"></i> ROS (Noetic)</div>
+                    <div class="skill-tag"><i class="fas fa-cubes" style="color:var(--primary)"></i> ROS 2 (Humble, Jazzy)</div>
+                    <div class="skill-tag"><i class="fas fa-route" style="color:var(--primary)"></i> MoveIt</div>
+                    <div class="skill-tag"><i class="fas fa-route" style="color:var(--primary)"></i> Nav2</div>
+                    <div class="skill-tag"><i class="fas fa-project-diagram" style="color:var(--primary)"></i> SMACH</div>
+                    <div class="skill-tag"><i class="fas fa-vr-cardboard" style="color:var(--primary)"></i> Gazebo</div>
+                    <div class="skill-tag"><i class="fas fa-vr-cardboard" style="color:var(--primary)"></i> MuJoCo</div>
                 </div>
 
-                <h3 style="margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.4rem;">Languages</h3>
+                <h3 class="skill-group">Machine Learning</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag"><i class="fas fa-fire" style="color:var(--primary)"></i> PyTorch (DDP, mixed precision)</div>
+                    <div class="skill-tag"><i class="fas fa-film" style="color:var(--primary)"></i> Video action recognition</div>
+                    <div class="skill-tag"><i class="fas fa-brain" style="color:var(--primary)"></i> RL (FlashSAC)</div>
+                    <div class="skill-tag"><i class="fas fa-hand-paper" style="color:var(--primary)"></i> Imitation learning (LeRobot, ACT)</div>
+                </div>
+
+                <h3 class="skill-group">Perception</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag"><i class="fas fa-eye" style="color:var(--primary)"></i> OpenCV</div>
+                    <div class="skill-tag"><i class="fas fa-crosshairs" style="color:var(--primary)"></i> YOLOv8</div>
+                    <div class="skill-tag"><i class="fas fa-braille" style="color:var(--primary)"></i> PCL</div>
+                    <div class="skill-tag"><i class="fas fa-camera" style="color:var(--primary)"></i> Intel RealSense</div>
+                    <div class="skill-tag"><i class="fas fa-satellite-dish" style="color:var(--primary)"></i> LiDAR</div>
+                    <div class="skill-tag"><i class="fas fa-map" style="color:var(--primary)"></i> SLAM / LiDAR-inertial mapping</div>
+                </div>
+
+                <h3 class="skill-group">Software</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag"><i class="fas fa-code" style="color:var(--primary)"></i> C++</div>
+                    <div class="skill-tag"><i class="fab fa-python" style="color:var(--primary)"></i> Python</div>
+                    <div class="skill-tag"><i class="fas fa-bolt" style="color:var(--primary)"></i> CUDA</div>
+                    <div class="skill-tag"><i class="fas fa-hammer" style="color:var(--primary)"></i> CMake</div>
+                    <div class="skill-tag"><i class="fas fa-flask" style="color:var(--primary)"></i> Flask</div>
+                    <div class="skill-tag"><i class="fab fa-linux" style="color:var(--primary)"></i> Linux</div>
+                    <div class="skill-tag"><i class="fas fa-file-code" style="color:var(--primary)"></i> LaTeX</div>
+                    <div class="skill-tag"><i class="fab fa-git-alt" style="color:var(--primary)"></i> Git / GitHub</div>
+                    <div class="skill-tag"><i class="fab fa-gitlab" style="color:var(--primary)"></i> GitLab</div>
+                    <div class="skill-tag"><i class="fab fa-docker" style="color:var(--primary)"></i> Docker</div>
+                    <div class="skill-tag"><i class="fas fa-server" style="color:var(--primary)"></i> Slurm</div>
+                </div>
+
+                <h3 class="skill-group">Hardware</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag"><i class="fas fa-robot" style="color:var(--primary)"></i> Kinova Gen3 (Kortex API)</div>
+                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Raspberry Pi</div>
+                    <div class="skill-tag"><i class="fas fa-microchip" style="color:var(--primary)"></i> Arduino / AVR</div>
+                    <div class="skill-tag"><i class="fas fa-drafting-compass" style="color:var(--primary)"></i> SolidWorks (basic)</div>
+                </div>
+
+                <h3 class="skill-group">Languages</h3>
                 <div class="skills-grid">
                     <div class="skill-tag">English (C1)</div>
-                    <div class="skill-tag">German (B1)</div>
+                    <div class="skill-tag">German (B1, writing A2)</div>
                     <div class="skill-tag">Hindi (Native)</div>
                 </div>
 
@@ -940,7 +1197,7 @@
 
     <footer>
         <div class="container fade-in-section">
-            <p>&copy; 2025 Ujjwal Patil. All rights reserved.</p>
+            <p>&copy; 2026 Ujjwal Patil. All rights reserved.</p>
             <div style="margin-top: 1.5rem;">
                 <a href="https://linkedin.com/in/ujjwal-patil20" target="_blank"
                     style="margin: 0 10px; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
